@@ -38,6 +38,7 @@ namespace Karamba3D_Engine_Tests
     public class NodeTests : BaseTest
     {
         [Test]
+        [Description("Tests that a Karamba node is converted to a BHoM node with the expected name and position.")]
         public void Node_ConversionTest()
         {
             // Arrange
@@ -63,6 +64,7 @@ namespace Karamba3D_Engine_Tests
         }
 
         [Test]
+        [Description("Tests that a Karamba support is converted to a BHoM node with the expected constraint and orientation.")]
         public void Node_WithSupport_ConversionTest()
         {
             // Arrange
@@ -102,6 +104,7 @@ namespace Karamba3D_Engine_Tests
         }
 
         [Test]
+        [Description("Tests that a Karamba support with prescribed displacements is converted to a supported BHoM node together with a point displacement load.")]
         public void Node_WithSupportAndPrescribedDisplacement_ConversionTest()
         {
             // Arrange

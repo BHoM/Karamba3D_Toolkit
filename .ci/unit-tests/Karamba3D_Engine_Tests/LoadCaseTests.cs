@@ -28,6 +28,7 @@ namespace Karamba3D_Engine_Tests
     public class LoadCaseTests
     {
         [Test]
+        [Description("Tests that the load cases of a converted model are stored with the expected names and numbers.")]
         public void LoadCases_WhenMultiple_AreStoredAsExpected_Test()
         {
             //// Arrange

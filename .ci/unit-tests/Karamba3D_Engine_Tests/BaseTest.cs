@@ -29,6 +29,7 @@ namespace Karamba3D_Engine_Tests
     public class BaseTest
     {
         [TearDown]
+        [Description("Resets the Karamba3D logger after each test so that recorded events do not leak between tests.")]
         public void TestTearDown()
         {
             // The logger will be reset after each test to avoid dependency between tests.

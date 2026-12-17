@@ -37,6 +37,7 @@ namespace Karamba3D_Engine_Tests
         }
 
         [Test]
+        [Description("Tests that a Karamba cross section applied to all beams is converted to a single BHoM cross section that keeps the original Guid.")]
         public void CrossSections_WithSameGuids_WillBeInstancedOnce_Test()
         {
             // Arrange

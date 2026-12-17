@@ -29,6 +29,7 @@ namespace Karamba3D_Engine_Tests
     public class LoadTests : BaseTest
     {
         [Test]
+        [Description("Tests that Karamba element loads with global, local and projected orientations are converted to three BHoM bar loads.")]
         public void GetOrientation_Test()
         {
             Assert.Warn("TODO Update NuGet version of K3D");
@@ -65,6 +66,7 @@ namespace Karamba3D_Engine_Tests
         [TestCase(LoadOrientation.global, false)]
         [TestCase(LoadOrientation.local, false)]
         [TestCase(LoadOrientation.proj, false)]
+        [Description("Tests that a Karamba concentrated force or moment at a parametric position is converted to BHoM bar point loads at real distances for each load orientation.")]
         public void ConcentratedLoad_ConversionTest(LoadOrientation loadOrientation, bool isForce)
         {
             Assert.Warn("TODO Update NuGet version of K3D");
@@ -132,6 +134,7 @@ namespace Karamba3D_Engine_Tests
         [TestCase(LoadOrientation.local, true)]
         [TestCase(LoadOrientation.proj, true)]
         [TestCase(LoadOrientation.local, false)]
+        [Description("Tests that a Karamba distributed force or moment with equal values at both ends is converted to a single BHoM uniformly distributed bar load.")]
         public void DistributedLoad_WhenEqualValuesAtNodesAreGiven_ConvertToUniformLoadTest_Test(
             LoadOrientation loadOrientation,
             bool isForce)
@@ -193,6 +196,7 @@ namespace Karamba3D_Engine_Tests
         }
 
         [TestCase(LoadOrientation.global, true)]
+        [Description("Tests that a Karamba distributed load with more than two values is converted to a set of BHoM varying distributed bar loads.")]
         public void DistributedLoad_WhenMoreThen2ValuesAreGiven_ConvertToASetOfVaryingLoads_Test(
             LoadOrientation loadOrientation,
             bool isForce)
@@ -285,6 +289,7 @@ namespace Karamba3D_Engine_Tests
         [TestCase(LoadOrientation.global)]
         [TestCase(LoadOrientation.local)]
         [TestCase(LoadOrientation.proj)]
+        [Description("Tests that the legacy Karamba uniformly distributed load is converted to a BHoM uniformly distributed bar load for each load orientation.")]
         public void UniformLoadOld_ConversionTest(LoadOrientation loadOrientation)
         {
             Assert.Warn("TODO Update NuGet version of K3D");
@@ -321,6 +326,7 @@ namespace Karamba3D_Engine_Tests
         }
 
         [Test]
+        [Description("Tests that converting a Karamba strain load records a not-yet-supported warning.")]
         public void StrainLoad_ConversionTest()
         {
             Assert.Warn("TODO Update NuGet version of K3D");
@@ -386,6 +392,7 @@ namespace Karamba3D_Engine_Tests
         }
 
         [Test]
+        [Description("Tests that a Karamba gravity load is converted to a BHoM gravity load with the same direction, applied to all bars.")]
         public void GravityLoad_ConversionTest()
         {
             Assert.Warn("TODO Update NuGet version of K3D");
@@ -423,6 +430,7 @@ namespace Karamba3D_Engine_Tests
         }
 
         [Test]
+        [Description("Tests that a Karamba point load is converted to a BHoM point load with the same force and moment on the matching node.")]
         public void PointLoad_ConversionTest()
         {
             Assert.Warn("TODO Update NuGet version of K3D");
@@ -458,6 +466,7 @@ namespace Karamba3D_Engine_Tests
         }
 
         [Test]
+        [Description("Tests that converting a Karamba point load with a local rotation records a warning, as local point loads are not supported.")]
         public void PointLoad_WhenWithLocalRotation_ThrownAWarning_Test()
         {
             Assert.Warn("TODO Update NuGet version of K3D");
@@ -476,6 +485,7 @@ namespace Karamba3D_Engine_Tests
         }
 
         [Test]
+        [Description("Tests that converting a Karamba point mass records a not-yet-supported warning.")]
         public void PointMass_ConversionTest()
         {
             Assert.Warn("TODO Update NuGet version of K3D");

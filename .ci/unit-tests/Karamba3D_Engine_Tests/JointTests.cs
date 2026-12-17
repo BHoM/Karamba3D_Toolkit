@@ -31,6 +31,7 @@ namespace Karamba3D_Engine_Tests
     public class JointTests : BaseTest
     {
         [Test]
+        [Description("Tests that a Karamba joint is converted to a BHoM bar release with the expected spring stiffnesses and that a null joint is converted to null.")]
         public void ToBHoMConversionTest()
         {
             var joint = new Joint();

@@ -40,6 +40,7 @@ namespace Karamba3D_Engine_Tests
     public class ModelElementStraightLineTests : BaseTest
     {
         [Test]
+        [Description("Tests that the local coordinate systems of converted BHoM bars are equal to the local coordinate systems of the Karamba beams.")]
         public void CoordinateSystemTest_LocalCoordinateSystems_HaveSameConvention()
         {
             // Arrange
@@ -63,6 +64,7 @@ namespace Karamba3D_Engine_Tests
         }
 
         [Test]
+        [Description("Tests that the local coordinate systems of beams with a rotation angle match between Karamba and the converted BHoM bars within a tolerance.")]
         public void CoordinateSystemTest_WithRotationAngle()
         {
             // Arrange
@@ -88,6 +90,7 @@ namespace Karamba3D_Engine_Tests
         }
 
         [Test]
+        [Description("Tests that a Karamba beam is converted to a flexural BHoM bar with the expected name, end nodes and section property.")]
         public void ModelBeam_ConversionTest()
         {
             // Arrange
@@ -112,6 +115,7 @@ namespace Karamba3D_Engine_Tests
         }
 
         [Test]
+        [Description("Tests that converting a Karamba spring element records a not-yet-supported warning.")]
         public void ModelSpring_ConversionTest()
         {
             // Arrange
@@ -130,6 +134,7 @@ namespace Karamba3D_Engine_Tests
 
         [Test]
 
+        [Description("Tests that a Karamba truss is converted to an axial BHoM bar with the expected name, end nodes and section property.")]
         public void ModelTruss_ConversionTest()
         {
             // Arrange
@@ -154,6 +159,7 @@ namespace Karamba3D_Engine_Tests
         }
 
         [Test]
+        [Description("Tests that the global, local and cross section eccentricities of a Karamba beam are combined into the BHoM bar offset and that its orientation angle is kept.")]
         public void ModelBeam_WithEccentricity_ConversionTest()
         {
             // Arrange
@@ -189,6 +195,7 @@ namespace Karamba3D_Engine_Tests
         }
 
         [Test]
+        [Description("Tests that the joint of a Karamba beam is converted to the expected BHoM bar release.")]
         public void ModelBeam_WithReleases_ConversionTest()
         {
             // Arrange
