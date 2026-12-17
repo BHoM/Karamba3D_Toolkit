@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -48,6 +48,7 @@ namespace Karamba3D_Engine_Tests
         }
 
         [Test]
+        [Description("Tests that a Karamba material applied to all beams is converted to a single BHoM material that keeps the original Guid.")]
         public void Material_WithSameGuids_WillBeInstancedOnce_Test()
         {
             // Arrange
@@ -73,6 +74,7 @@ namespace Karamba3D_Engine_Tests
         [TestCase("LightweightConcrete", typeof(Concrete))]
         [TestCase("ReinfSteel", typeof(GenericIsotropicMaterial))]
         [TestCase("RandomName", typeof(GenericIsotropicMaterial))]
+        [Description("Tests that Karamba materials from the default material table are converted to the matching BHoM material type, with a generic isotropic material for unknown families.")]
         public void MaterialsFromDefaultTable_WillBeInstantiatedWithCorrectType_Test(string familyName, Type instanceType)
         {
             // Arrange
@@ -89,5 +91,6 @@ namespace Karamba3D_Engine_Tests
         }
     }
 }
+
 
 

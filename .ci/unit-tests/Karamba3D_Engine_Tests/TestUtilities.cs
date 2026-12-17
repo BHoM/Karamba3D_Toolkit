@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -29,6 +29,7 @@ using Karamba.Materials;
 using Karamba.Models;
 using Karamba.Supports;
 using Karamba.Utilities;
+using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -44,6 +45,7 @@ namespace Karamba3D_Engine_Tests
         /// </summary>
         /// <param name="additionalEntities">Additional entities of a <see cref="Model"/> that will be added to the it.</param>
         /// <returns>The <see cref="Model"/>.</returns>
+        [Description("Creates a Karamba model of three beams of 8, 16 and 8 units on four supports, with optional additional entities.")]
         public static Model Create3NotEqualLengthHingesBeam(params object[] additionalEntities)
         {
             /*      Beam0        Beam1        Beam2
@@ -86,6 +88,7 @@ namespace Karamba3D_Engine_Tests
         /// </summary>
         /// <param name="additionalEntities">Additional entities of a <see cref="Model"/> that will be added to the it.</param>
         /// <returns>The <see cref="Model"/>.</returns>
+        [Description("Creates a Karamba model of a single 10 unit beam fixed at both ends, with optional additional entities.")]
         public static Model CreateFixedFixedBeam(params object[] additionalEntities)
         {
             /*          Beam0      
@@ -119,6 +122,7 @@ namespace Karamba3D_Engine_Tests
         /// </summary>
         /// <param name="additionalEntities">Additional entities of a <see cref="Model"/> that will be added to the it.</param>
         /// <returns>The <see cref="Model"/>.</returns>
+        [Description("Creates a Karamba model of a single 10 unit cantilever beam fixed at one end, with optional additional entities.")]
         public static Model CreateFixedFreeBeam(params object[] additionalEntities)
         {
             /*          Beam0      
@@ -153,6 +157,7 @@ namespace Karamba3D_Engine_Tests
         /// </summary>
         /// <param name="additionalEntities">Additional entities of a <see cref="Model"/> that will be added to the it.</param>
         /// <returns>The <see cref="Model"/>.</returns>
+        [Description("Creates a Karamba model of a king post truss made of five truss elements, with optional additional entities.")]
         public static Model CreateKingPostTruss(params object[] additionalEntities)
         {
             //               O  Node 0
@@ -198,6 +203,7 @@ namespace Karamba3D_Engine_Tests
             return model;
         }
 
+        [Description("Creates a Karamba model of eight beams running from the origin to the corners of a cube, each with the given rotation angle.")]
         public static Model CreateEightBeamModelToTest(double rotationAngle = 0.0)
         {
             var points = new[]
@@ -241,6 +247,7 @@ namespace Karamba3D_Engine_Tests
             return model;
         }
 
+        [Description("Creates a Karamba model of a single 1 unit beam fixed at one end and pinned at the other, with the given orientation angle and optional additional entities.")]
         public static Model CreateHingedBeamModel(double orientationAngle = 0.0, params object[] additionalEntities)
         {
             /*          Beam0      
@@ -275,6 +282,7 @@ namespace Karamba3D_Engine_Tests
             return model;
         }
 
+        [Description("Creates a Karamba model of a single 1 unit truss element fixed at one end and pinned at the other, with optional additional entities.")]
         public static Model CreateHingedTrussModel(params object[] additionalEntities)
         {
             /*          Beam0      
@@ -366,5 +374,6 @@ namespace Karamba3D_Engine_Tests
         }
     }
 }
+
 
 
