@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -33,6 +33,7 @@ namespace Karamba3D_Engine_Tests
 {
     public static class CustomAsserts
     {
+        [Description("Asserts that two objects are equal by comparing their public readable properties recursively, and fails with the list of properties that differ.")]
         public static void BhOMObjectsAreEqual<T>(T actual, T expected, EqualityTestOptions options = default)
         {
             if (options is null)
@@ -87,6 +88,7 @@ namespace Karamba3D_Engine_Tests
             return areEqual;
         }
 
+        [Description("Checks whether the type of the given object overrides the Equals method inherited from object.")]
         public static bool OverridesEqualsMethod(object obj)
         {
             return obj.GetType().GetMethods().Any(m => m.Name == "Equals" && m.DeclaringType != typeof(object));
@@ -214,5 +216,6 @@ namespace Karamba3D_Engine_Tests
         }
     }
 }
+
 
 

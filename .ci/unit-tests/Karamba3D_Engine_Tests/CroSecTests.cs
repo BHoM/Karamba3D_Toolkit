@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -37,6 +37,7 @@ namespace Karamba3D_Engine_Tests
         }
 
         [Test]
+        [Description("Tests that a Karamba cross section applied to all beams is converted to a single BHoM cross section that keeps the original Guid.")]
         public void CrossSections_WithSameGuids_WillBeInstancedOnce_Test()
         {
             // Arrange
@@ -53,5 +54,6 @@ namespace Karamba3D_Engine_Tests
         }
     }
 }
+
 
 

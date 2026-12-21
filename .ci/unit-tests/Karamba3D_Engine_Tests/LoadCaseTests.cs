@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -28,6 +28,7 @@ namespace Karamba3D_Engine_Tests
     public class LoadCaseTests
     {
         [Test]
+        [Description("Tests that the load cases of a converted model are stored with the expected names and numbers.")]
         public void LoadCases_WhenMultiple_AreStoredAsExpected_Test()
         {
             //// Arrange
@@ -64,5 +65,6 @@ namespace Karamba3D_Engine_Tests
         }
     }
 }
+
 
 

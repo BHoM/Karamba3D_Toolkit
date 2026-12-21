@@ -1,6 +1,6 @@
 /*
  * This file is part of the Buildings and Habitats object Model (BHoM)
- * Copyright (c) 2015 - 2026, the respective contributors. All rights reserved.
+ * Copyright (c) 2015 - 2027, the respective contributors. All rights reserved.
  *
  * Each contributor holds copyright over their respective contributions.
  * The project versioning (Git) records all such contribution source information.
@@ -29,6 +29,7 @@ namespace Karamba3D_Engine_Tests
     public class BaseTest
     {
         [TearDown]
+        [Description("Resets the Karamba3D logger after each test so that recorded events do not leak between tests.")]
         public void TestTearDown()
         {
             // The logger will be reset after each test to avoid dependency between tests.
@@ -36,5 +37,6 @@ namespace Karamba3D_Engine_Tests
         }
     }
 }
+
 
 
